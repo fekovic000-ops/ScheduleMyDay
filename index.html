@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <title>Day Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500&family=Rubik:wght@700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, native, Apple HIG — a quiet system app.
    IDEA: a day held by its prayers; Home is a window onto the sky right now.
@@ -208,6 +208,29 @@ kbd{font:inherit;padding:1px 6px;border-radius:5px;background:var(--fill)}
 @supports(padding:env(safe-area-inset-top)){.bar{padding-top:env(safe-area-inset-top)}.wrap{padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}}
 @media(max-width:600px){.bar{padding-top:0}.wrap{padding-top:calc(20px + env(safe-area-inset-top))}}
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important}}
+.dk-grid{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.dk-grid{grid-template-columns:minmax(0,1fr)}}
+.dk-dev{max-width:430px;margin:0 auto;padding:18px 18px 20px;border-radius:34px 34px 52px 52px;background:linear-gradient(160deg,#4a5040,#2d3127 55%,#22251e);box-shadow:inset 0 2px 0 rgba(255,255,255,.14),inset 0 -6px 14px rgba(0,0,0,.45),0 18px 30px -16px rgba(0,0,0,.5)}
+.dk-lcd{position:relative;border:10px solid #14160f;border-radius:14px;overflow:hidden;background:#a7b398}
+.dk-lcd canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+.dk-lcd::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(90deg,#a7b398 .7px,transparent .7px),linear-gradient(#a7b398 .7px,transparent .7px),linear-gradient(125deg,rgba(255,255,255,.2),rgba(255,255,255,0) 40%);background-size:calc(100%/128) calc(100%/128),calc(100%/128) calc(100%/128),100% 100%}
+.dk-btn{display:block;margin:20px auto 0;width:112px;height:112px;border-radius:50%;border:0;color:#2a2210;font:700 22px var(--ar);background:radial-gradient(circle at 35% 30%,#f1d38a,#c89b3c 55%,#8f6a20);box-shadow:inset 0 -6px 10px rgba(0,0,0,.25),0 6px 0 #5f4512,0 10px 18px rgba(0,0,0,.4);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.dk-btn.on{transform:translateY(4px);box-shadow:inset 0 -4px 8px rgba(0,0,0,.25),0 2px 0 #5f4512}
+.dk-hint{color:#cfd3bf;font-size:13px;line-height:1.4;text-align:center;margin:16px 6px 0}
+.dk-card{padding:16px 18px;margin-bottom:16px}.dk-card h2{font-size:19px;margin-bottom:6px}
+.dk-p{color:var(--ink2);font-size:15px;margin:8px 0}
+.dk-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dk-stats div{background:var(--card2);border-radius:12px;padding:10px 12px}.dk-stats b{display:block;font-size:24px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.dk-stats span{font-size:13px;color:var(--ink2)}
+.dk-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.dk-in{display:flex;gap:8px}.dk-in input{flex:1;min-height:44px;border-radius:12px;border:0;background:var(--fill);padding:0 14px;font-size:16px}
+.dk-big{font-size:32px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.dk-big span{font-size:15px;font-weight:400;color:var(--ink2)}
+.dk-bar{height:8px;border-radius:4px;background:var(--fill);overflow:hidden;margin:8px 0}.dk-bar i{display:block;height:100%;background:var(--green)}
+.dk-t{width:100%;border-collapse:collapse;font-size:15px}.dk-t th{font-weight:500;color:var(--ink2);font-size:13px;text-align:left;padding:4px 0}.dk-t td{padding:7px 0;border-top:.5px solid var(--sep)}.dk-t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dk-u{list-style:none;margin:0;padding:0}.dk-u li{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:10px;padding:8px 0;border-top:.5px solid var(--sep);color:var(--ink2);font-size:15px}.dk-u li:first-child{border-top:0}.dk-u li.on{color:var(--ink)}.dk-u b{font-weight:600}.dk-u i{font-style:normal;color:var(--green);font-weight:700}
+.dk-home{display:flex;align-items:center;gap:12px;width:100%;border:0;text-align:left;padding:14px 16px;margin:16px 0}
+.dk-hi{width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green);display:grid;place-items:center;flex:none}.dk-hi svg{width:24px;height:24px}
+.dk-ht{flex:1;display:flex;flex-direction:column}.dk-ht b{font-weight:600}.dk-ht span{color:var(--ink2);font-size:14px}.dk-chev{color:var(--ink3);font-size:22px}
+@media(max-width:600px){.tab{padding:4px 2px}}
 </style>
 </head>
 <body>
@@ -217,6 +240,7 @@ kbd{font:inherit;padding:1px 6px;border-radius:5px;background:var(--fill)}
  <button class="tab" data-v="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Schedule</button>
  <button class="tab" data-v="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Goals</button>
  <button class="tab" data-v="habits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/></svg>Habits</button>
+ <button class="tab" data-v="dhikr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9.5"/><path d="M12 11.5C9.5 8 6 7.5 3.5 9.5M12 11.5c2.5-3.5 6-4 8.5-2M12 11.5c-.5-3.5-3-6-6.5-6.5M12 11.5c.5-3.5 3-6 6.5-6.5"/><path d="M9 21h6"/></svg>Dhikr</button>
  <button class="tab" data-v="prefs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
 </div></nav>
 
@@ -251,6 +275,7 @@ kbd{font:inherit;padding:1px 6px;border-radius:5px;background:var(--fill)}
 
 <main id="v-goals" class="view" aria-label="Goals" hidden></main>
 <main id="v-habits" class="view" aria-label="Habits" hidden></main>
+<main id="v-dhikr" class="view" aria-label="Dhikr" hidden></main>
 <main id="v-prefs" class="view" aria-label="Settings" hidden></main>
 </div>
 
@@ -494,11 +519,11 @@ const ICON={prayer:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" c
 const CHK='<svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5l2.5 2.5L11 4.5"/></svg>';
 const isToday=()=>ymd(view)===ymd(new Date());
 const nowMin=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
-function go(v,push){route=v;for(const x of['home','schedule','goals','habits','prefs'])$('#v-'+x).hidden=x!==v;
+function go(v,push){route=v;for(const x of['home','schedule','goals','habits','dhikr','prefs'])$('#v-'+x).hidden=x!==v;
   for(const t of document.querySelectorAll('.tab'))t.toggleAttribute('aria-current',t.dataset.v===v),t.dataset.v===v?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current');
   if(push!==false&&location.hash!=='#'+v)try{history.replaceState(null,'','#'+v)}catch(e){location.hash=v}
   const m=$('#v-'+v);m.classList.remove('view');void m.offsetWidth;m.classList.add('view');render();scrollTo({top:0})}
-function render(){if(route==='home')renderHome();else if(route==='schedule')renderSchedule();else if(route==='goals')renderGoals();else if(route==='habits')renderHabits();else renderPrefs();watchPrayer()}
+function render(){if(route==='home'){renderHome();homeDhikr()}else if(route==='dhikr')renderDhikr();else if(route==='schedule')renderSchedule();else if(route==='goals')renderGoals();else if(route==='habits')renderHabits();else renderPrefs();watchPrayer()}
 
 /* ----- home ----- */
 let dk={phase:'',i:0};
@@ -865,8 +890,8 @@ function commit(){save();render()}
 let saveT,saving=false,dirty=false;
 function save(){try{localStorage.setItem('dayplanner',JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(push,700)}
 async function push(){if(!stateRef)return;if(saving){dirty=true;return}saving=true;try{await stateRef.set(JSON.parse(JSON.stringify(S)))}catch(e){}saving=false;if(dirty){dirty=false;push()}}
-setInterval(()=>{if(sheet.open||gs.open||hs.open)return;if(route==='home')renderHome();else if(route==='schedule'&&isToday())renderSchedule()},60000);
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['home','schedule','goals','habits','prefs'].includes(h)&&h!==route)go(h,false)});
+setInterval(()=>{if(sheet.open||gs.open||hs.open)return;if(route==='home'){renderHome();homeDhikr()}else if(route==='dhikr')dkPanel();else if(route==='schedule'&&isToday())renderSchedule()},60000);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['home','schedule','goals','habits','dhikr','prefs'].includes(h)&&h!==route)go(h,false)});
 
 /* ================= official monthly prayer tables (AlAdhan), cached on device ================= */
 function parseNet(doc){const out={};if(!doc||typeof doc.days!=='object')return null;
@@ -881,10 +906,235 @@ async function fetchMonth(y,m){const L=loc(),k=mKey(L,y,m);if(dbPrayer[k]||infli
 function watchPrayer(){const n=new Date();fetchMonth(view.getFullYear(),view.getMonth()+1);fetchMonth(n.getFullYear(),n.getMonth()+1);if(n.getDate()>=20){const nx=new Date(n.getFullYear(),n.getMonth()+1,1);fetchMonth(nx.getFullYear(),nx.getMonth()+1)}}
 function registerCity(){}
 addEventListener('online',()=>watchPrayer());
+/* ================= Dhikr: tasbih garden + istighfar heap (pixel LCD) ================= */
+const DK='dp-dhikr';let D=null;try{D=JSON.parse(localStorage.getItem(DK))}catch(e){}
+D=Object.assign({palms:0,istig:0,mode:'t',log:{},heap:{}},D&&typeof D==='object'?D:{});
+function dSave(){try{localStorage.setItem(DK,JSON.stringify(D))}catch(e){}}
+const dtk=()=>ymd(new Date());
+function dlog(k=dtk()){return D.log[k]||(D.log[k]={t:0,i:0,u:0})}
+function heapToday(){return D.heap[dtk()]||null}
+const dAct=k=>{const l=D.log[k];return!!l&&(l.t+l.i)>0};
+function dStreak(){let n=0;const d=new Date();d.setHours(0,0,0,0);if(!dAct(ymd(d)))d.setDate(d.getDate()-1);while(dAct(ymd(d))&&n<9999){n++;d.setDate(d.getDate()-1)}return n}
+function dThirsty(){if(!D.palms)return false;const d=new Date();d.setHours(0,0,0,0);if(dAct(ymd(d)))return false;d.setDate(d.getDate()-1);return!dAct(ymd(d))}
+function dPhase(){let P;try{P=prayersFor(new Date())}catch(e){}if(!P||!P.fajr)P={fajr:300,sunrise:390,maghrib:1050,isha:1140};const nm=nowMin();
+  if(nm<P.fajr||nm>=P.isha)return{ph:'night',f:0};if(nm<P.sunrise+20)return{ph:'dawn',f:0};if(nm>=P.maghrib-25)return{ph:'dusk',f:1};return{ph:'day',f:(nm-P.sunrise)/(P.maghrib-P.sunrise)}}
+function palmUnit(p){let u=1;while(p/u>1000)u*=10;return u}
+const DX=(()=>{
+const G=128,o=document.createElement('canvas');o.width=o.height=G;const c=o.getContext('2d',{willReadFrequently:true});
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ON='#1e281b';
+const STAGES=[{t:'Full load',d:'basket heaped with stones, bent almost double, sweating'},{t:'75% left',d:'heap lower, back starting to lift'},{t:'50% left',d:'halfway: basket half full'},{t:'25% left',d:'a few stones left, nearly upright, longer stride'},{t:'10% left',d:'last pebbles, walking tall'},{t:'Done',d:'screen clears to: إن ربنا لغفور رحيم'}];
+const STONES=(()=>{let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,out=[];
+ [9,9,8,7,6,5,4,3,2,1].forEach((k,r)=>{for(let i=0;i<k;i++)out.push({u:12+(i-(k-1)/2)*3.2+(r%2?1.2:-.6)+(rnd()-.5),o:7+r*3+(rnd()-.5)*.5,r:1.3+rnd()*.5})});return out})(),NS=STONES.length;
+const st={t:0,ph:0,dist:0,shake:0,flash:0,top:null,grow:-9,thirst:false,gU:0,gV:0,streak:0,left:1,total:1,phase:0};let parts=[];
+const hash=(x,y,s)=>{const v=Math.sin(x*12.9898+y*78.233+s)*43758.5453;return v-Math.floor(v)};
+const W={get istig(){return D.istig}};
+function phase(){return dPhase().ph}
+const thirsty=()=>dThirsty();
+const UNL=[[3,'A stream runs down the garden path'],[7,'A well at the end of the path'],[14,'Birds fly over the garden by day'],[30,'A mosque rises on the horizon']];
+const has=n=>st.streak>=n;
+function ink(night,fn){night?cut(fn):fn()}
+function duneY(x){return 44+Math.round(2*Math.sin(x/15)+Math.sin(x/6+1))}
+function sky(yTop,dunes=true){const PH=dPhase(),ph=PH.ph,night=ph==='night';
+ if(night){for(let x=0;x<128;x++)c.fillRect(x,yTop,1,(dunes?duneY(x):yTop+18)-yTop);
+  cut(()=>{for(let i=0;i<22;i++){const x=(hash(i,1,2)*124|0)+2,y=yTop+2+(hash(i,5,9)*((dunes?18:14))|0);if(((st.t*1.5+i)|0)%7)c.fillRect(x,y,1,1)}
+   disc(106,yTop+8,4)});disc(108,yTop+7,3.6)}
+ else if(ph==='day'){const f=Math.min(1,Math.max(0,PH.f)),x=10+f*108,y=(dunes?40:yTop+16)-Math.sin(Math.PI*f)*(dunes?14:12);disc(x,y,3);
+  for(let a=0;a<8;a++){const r=a*Math.PI/4;px(x+Math.cos(r)*5.5,y+Math.sin(r)*5.5)}
+  if(has(14))for(let b=0;b<2;b++){const bx=((st.t*9+b*60)%150)-10,by=yTop+6+b*5+Math.sin(st.t*3+b)*1.5,w=((st.t*6+b)|0)%2;px(bx,by);px(bx-1,by-1-w);px(bx+1,by-1-w);px(bx-2,by-1);px(bx+2,by-1)}}
+ else{const x=ph==='dawn'?22:106,y=dunes?duneY(x):yTop+18;c.beginPath();c.arc(x,y,5,Math.PI,0);c.fill();for(let a=1;a<6;a++){const r=Math.PI+a*Math.PI/6;px(x+Math.cos(r)*8,y+Math.sin(r)*8)}}
+ if(dunes)for(let x=0;x<128;x+=2)ink(night,()=>px(x,duneY(x)));
+ if(dunes&&has(30))ink(night,()=>{c.beginPath();c.arc(62,44,5,Math.PI,0);c.fill();c.fillRect(55,44,15,5);c.fillRect(73,33,2,16);c.fillRect(72,33,4,1);px(74,31);px(62,38)})}
+function atextR(t,x,y,px){c.font=`bold ${px}px Rubik,"Noto Naskh Arabic",sans-serif`;c.textAlign='right';c.textBaseline='middle';c.fillText(t,x,y)}
+function clock(x,y){const nm=nowMin(),hh=String(Math.floor(nm/60)).padStart(2,'0'),mm=String(nm%60).padStart(2,'0');digits(hh,x,y,2);c.fillRect(x+16,y+3,2,2);c.fillRect(x+16,y+7,2,2);digits(mm,x+20,y,2)}
+function phIcon(x,y){const ph=phase();if(ph==='night'){disc(x,y,4);cut(()=>disc(x+2,y-1,3.5))}else{disc(x,y,2.5);for(let a=0;a<8;a++){const r=a*Math.PI/4;px(x+Math.cos(r)*4.5,y+Math.sin(r)*4.5)}}}
+const FONT={0:'111101101101111',1:'010110010010111',2:'111001111100111',3:'111001111001111',4:'101101111001001',5:'111100111001111',6:'111100111101111',7:'111001001001001',8:'111101111101111',9:'111101111001111'};
+function digits(str,x,y,s){for(const ch of str){const m=FONT[ch];for(let i=0;i<15;i++)if(m[i]==='1')c.fillRect(x+(i%3)*s,y+((i/3)|0)*s,s,s);x+=4*s}}
+function stageOf(){if(st.left<=0)return 5;const f=st.left/st.total;return f>.75?0:f>.5?1:f>.25?2:f>.1?3:4}
+function line(a,b){c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()}
+function knee(H,F){const dx=F[0]-H[0],dy=F[1]-H[1],D=Math.min(31.5,Math.hypot(dx,dy)),a=Math.atan2(dy,dx),al=Math.acos(D/32);
+ const k1=[H[0]+16*Math.cos(a+al),H[1]+16*Math.sin(a+al)],k2=[H[0]+16*Math.cos(a-al),H[1]+16*Math.sin(a-al)];return k1[0]>k2[0]?k1:k2}
+function disc(x,y,r){c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function cut(fn){c.save();c.globalCompositeOperation='destination-out';fn();c.restore()}
+function basket(P){c.lineWidth=2;line(P(-1,5),P(25,5));line(P(-1,5),P(-1,11));line(P(25,5),P(25,11))}
+function man(f,done){
+ const gy=106,hx=(done?82:70)+st.shake,b=done?0:f,ph=done||RM?0:st.ph,bob=done?0:Math.abs(Math.sin(ph))*1.2,H=[hx,gy-(31-9*b)+bob];
+ const str=done?5:7-3*b,foot=a=>[hx+str*Math.sin(a),gy-(done||RM?0:Math.max(0,Math.cos(a))*3)],F1=done?[hx+5,gy]:foot(ph),F2=done?[hx-5,gy]:foot(ph+Math.PI);
+ c.lineCap='round';c.strokeStyle=ON;c.fillStyle=ON;
+ const ang=b*1.0,d=[Math.sin(ang),-Math.cos(ang)],n=[-Math.cos(ang),-Math.sin(ang)],L=24;
+ const P=(u,o)=>[H[0]+d[0]*u+n[0]*o,H[1]+d[1]*u+n[1]*o];
+ c.lineWidth=3;for(const F of[F2,F1]){const K=knee(H,F);line(H,K);line(K,F);c.fillRect(Math.round(F[0])-1,Math.round(F[1])-1,5,2)}
+ c.lineWidth=8;line(P(2,0),P(L-2,0));
+ cut(()=>{c.lineWidth=1.2;line(P(6,-5),P(6,5))});
+ const S=P(L-1,0),hd=P(L+7,0);c.lineWidth=3;line(S,hd);disc(hd[0],hd[1],5);
+ c.clearRect(Math.round(hd[0]+Math.cos(ang)*2.5+d[0]),Math.round(hd[1]+Math.sin(ang)*2.5+d[1]),1,1);
+ if(done){const w=RM?0:Math.sin(st.t*8)*2;c.lineWidth=3;line(S,[S[0]-8,S[1]-12+w]);line(S,[S[0]+8,S[1]-12-w]);
+  const B=(u,o)=>[18+u,gy+4-o];basket(B);st.top=null;
+  if(!RM&&((st.t*3)|0)%2)for(const[a,e]of[[20,40],[110,44],[112,74],[14,72]]){c.fillRect(a-3,e,7,1);c.fillRect(a,e-3,1,7)}
+  c.font='bold 13px Rubik,"Noto Naskh Arabic",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('إن ربنا لغفور رحيم',64,20);return}
+ basket(P);
+ const vis=Math.ceil(f*NS);for(let i=0;i<vis;i++){const s=STONES[i],q=P(s.u,s.o);cut(()=>disc(q[0],q[1],s.r+.7));disc(q[0],q[1],s.r)}
+ const ts=STONES[Math.max(0,vis-1)];st.top=[...P(ts.u,ts.o),ts.r];
+ c.lineWidth=1.5;line(P(L-2,5),P(L+1,1));line(P(L+1,1),P(L-6,-5));
+ c.lineWidth=3;const E=P(L-11,-6),Hn=P(L-6,-6);line(S,E);line(E,Hn);
+ if(b>=.7&&!RM){const k=(st.t*14)%10;c.fillRect(hd[0]+7,hd[1]-2+k,1,2);c.fillRect(hd[0]+3,hd[1]+5+((k+5)%10),1,2)}
+}
+function drawParts(){for(const q of parts){const r=Math.ceil(q.r);for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){if(x*x+y*y>q.r*q.r)continue;const px=Math.round(q.x)+x,py=Math.round(q.y)+y;if(hash(px,py,q.s)<q.life)c.fillRect(px,py,1,1)}}}
+const TSTAGES=[{t:'Start',d:'the hadith shows for 3.5 s (press to skip)'},{t:'Each press',d:'a palm tree sprouts and grows in the field'},{t:'The garden',d:'a walled garden with a central path and 16 marked planting spots, filled from the front rows inward'},{t:'When full',d:'the view zooms out and the walls move outward: new empty rows and columns appear around the existing palms, so every palm stays in view as the grove grows denser (16, 36, 64, 100, 144… up to 1024 spots)'},{t:'Done',d:'the whole grove, with سبحان الله العظيم وبحمده'}];
+const HADITH=['قال رسول الله ﷺ','من قال سبحان الله','العظيم وبحمده','غُرست له نخلة','في الجنة','رواه الترمذي'];
+function atext(t,x,y,px){c.font=`bold ${px}px Rubik,"Noto Naskh Arabic",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(t,x,y)}
+function qp(a,b,e,t){const u=1-t;return[u*u*a[0]+2*u*t*b[0]+t*t*e[0],u*u*a[1]+2*u*t*b[1]+t*t*e[1]]}
+function qt(a,b,e,t){const u=1-t,dx=2*u*(b[0]-a[0])+2*t*(e[0]-b[0]),dy=2*u*(b[1]-a[1])+2*t*(e[1]-b[1]),l=Math.hypot(dx,dy)||1;return[dx/l,dy/l]}
+function ribbon(a,b,e,wf,up){const U=[],D=[];for(let i=0;i<=16;i++){const t=i/16,p=qp(a,b,e,t),d=qt(a,b,e,t);let n=[-d[1],d[0]];if(n[1]>0)n=[-n[0],-n[1]];const w=wf(t);U.push([p[0]+n[0]*w*up,p[1]+n[1]*w*up]);D.push([p[0]-n[0]*w*(1-up),p[1]-n[1]*w*(1-up)])}
+ c.beginPath();c.moveTo(U[0][0],U[0][1]);for(const q of U)c.lineTo(q[0],q[1]);for(let i=D.length-1;i>=0;i--)c.lineTo(D[i][0],D[i][1]);c.closePath();c.fill();return D}
+const FRONDS=[[-108,.95,.55],[-58,1,.35],[18,.85,.25],[66,1,.35],[112,.95,.55]];
+function palm(x,y,h,g,sd=0){h*=g;if(h<1)return;
+ if(h<5){c.fillRect(Math.round(x),Math.round(y-h)+1,1,Math.max(1,Math.round(h)));c.fillRect(Math.round(x)-1,Math.round(y-h),3,1);return}
+ const s=1,big=h>=24,T=[x+s*h*.07,y-h*.62],B=[x-s*h*.09,y-h*.32],A=[x,y],W0=Math.max(1.5,h*.11),tw=t=>W0*(1-.35*t);
+ if(h<16){c.lineWidth=1.2;c.beginPath();c.moveTo(A[0],A[1]);c.quadraticCurveTo(B[0],B[1],T[0],T[1]);c.stroke()}
+ else{ribbon(A,B,T,tw,.5);
+  if(h>=34){cut(()=>ribbon(A,B,T,t=>Math.max(0,tw(t)-2.4),.5));c.lineWidth=1;
+   for(let t=.06,k=0;t<.97;t+=.085,k++){const p=qp(A,B,T,t),d=qt(A,B,T,t),n=[-d[1],d[0]],w=tw(t)/2,o=k%2?.25:-.25;line([p[0]-n[0]*w+d[0]*o,p[1]-n[1]*w+d[1]*o],[p[0]+n[0]*w-d[0]*o,p[1]+n[1]*w-d[1]*o])}}}
+ const L=h*.44;
+ for(const[a,k,dr]of FRONDS){const r=a*Math.PI/180,dx=Math.sin(r)*s,dy=-Math.cos(r),l=L*k*(st.thirst?.85:1),C=[T[0]+dx*l*.55,T[1]+dy*l*.55-l*.32],E=[T[0]+dx*l,T[1]+dy*l*.7+(dr+(st.thirst?.55:0))*l*Math.abs(dx)+(st.thirst?l*.25:0)];
+  if(h<16){c.lineWidth=h<10?1.3:1.5;c.beginPath();c.moveTo(T[0],T[1]);c.quadraticCurveTo(C[0],C[1],E[0],E[1]);c.stroke();continue}
+  const W=l*(big?.3:.4),D=ribbon(T,C,E,t=>W*Math.pow(Math.sin(Math.PI*Math.min(.98,t*1.05)),.6),.35);
+  if(!big){c.lineWidth=Math.max(1.4,h/12);c.beginPath();c.moveTo(T[0],T[1]);c.quadraticCurveTo(C[0],C[1],E[0],E[1]);c.stroke()}
+  if(big){cut(()=>{c.lineWidth=1;c.beginPath();const p0=qp(T,C,E,.12);c.moveTo(p0[0],p0[1]);for(let t=.2;t<.86;t+=.08){const p=qp(T,C,E,t);c.lineTo(p[0],p[1])}c.stroke();
+   for(let i=3;i<D.length-1;i+=2)c.clearRect(Math.round(D[i][0]),Math.round(D[i][1])-1,1,2)})}}
+ if(h>=16&&!st.thirst){const r=Math.max(1.2,h*.05);for(const[ox,oy]of[[-r*1.1,r*.9],[r*1.1,r*.9],[0,r*.1]]){const px=T[0]+ox,py=T[1]+oy;cut(()=>disc(px,py,r+.8));disc(px,py,r);if(big)c.clearRect(Math.round(px-r*.4),Math.round(py-r*.4),1,1)}}}
+function fit(n){for(let w=40;w>2;w-=.25){const cols=Math.max(1,Math.floor(112/w)),rows=Math.ceil(n/cols);if(rows*w+w*.3<=66)return{w,cols}}return{w:2,cols:56}}
+const PATH=.6,LV=[];for(let k=0;k<22;k++){const cps=2+k,rows=4+2*k;LV.push({cps,rows,cap:2*cps*rows,U:PATH+cps+.5,V:rows})}
+const SP=(()=>{const out=[];let prev=null;for(const L of LV){const nw=[];for(let r=0;r<L.rows;r++)for(let j=0;j<L.cps;j++)if(!prev||j>=prev.cps||r>=prev.rows)for(const sd of[-1,1])nw.push({u:sd*(PATH+.5+j),v:.5+r,r,j});nw.sort((a,b)=>a.r-b.r||a.j-b.j||a.u-b.u);out.push(...nw);prev=L}return out})();
+const ORD=LV.map(L=>[...Array(L.cap).keys()].sort((a,b)=>SP[b].v-SP[a].v||Math.abs(SP[b].u)-Math.abs(SP[a].u)));
+const lvOf=n=>{let k=0;while(LV[k].cap<=n&&k<LV.length-1)k++;return k};
+function cam(U,V){const sx=60/U,dy=56/V;return{U,V,sx,dy,k:Math.min(sx,dy*1.2)}}
+function px(x,y){c.fillRect(Math.round(x),Math.round(y),1,1)}
+function garden(n,grow){n=Math.min(n,LV[LV.length-1].cap);const k=lvOf(n),L=LV[k],C=cam(st.gU||L.U,st.gV||L.V),P=(u,v)=>{const tp=1-.3*v/C.V;return[64+u*C.sx*tp,108-v*C.dy,C.k*tp]};
+ sky(22);
+ const wh=.28;
+ for(let v=0;v<=L.V;v+=Math.min(.04,.5/C.dy))for(const sd of[-1,1]){const a=P(sd*L.U,v);px(a[0],a[1]);px(a[0],a[1]-wh*a[2])}
+ for(let u=-L.U;u<=L.U;u+=.04){const a=P(u,L.V);px(a[0],a[1]);px(a[0],a[1]-wh*a[2])}
+ for(let v=0;v<=L.V;v+=.5)for(const sd of[-1,1]){const a=P(sd*L.U,v);c.fillRect(Math.round(a[0]),Math.round(a[1]-wh*a[2]),1,Math.max(1,Math.round(wh*a[2])))}
+ for(let u=-L.U;u<=L.U;u+=.5){const a=P(u,L.V);c.fillRect(Math.round(a[0]),Math.round(a[1]-wh*a[2]),1,Math.max(1,Math.round(wh*a[2])))}
+ for(let v=0;v<L.V;v+=.14)for(const sd of[-1,1]){const a=P(sd*PATH,v);px(a[0],a[1])}
+ if(has(3)){const off=(st.t*.9)%.36;for(let v=.36-off;v<L.V;v+=.36){const a=P(0,v),w=Math.max(1,Math.round(.25*a[2]));c.fillRect(Math.round(a[0]-w/2+Math.sin(v*5+st.t*3)*.6),Math.round(a[1]),w,1)}}
+ else for(let v=.5;v<L.V;v+=1){const a=P(0,v),w=Math.max(1,Math.round(.45*a[2]));c.fillRect(Math.round(a[0]-w/2),Math.round(a[1]),w,1)}
+ if(has(7)){const a=P(0,L.V-.45),r=Math.max(2,.38*a[2]);c.lineWidth=1.2;c.beginPath();c.ellipse(a[0],a[1],r,r*.45,0,0,7);c.stroke();c.fillRect(Math.round(a[0]-r),Math.round(a[1]-r*1.6),1,Math.round(r*1.6));c.fillRect(Math.round(a[0]+r),Math.round(a[1]-r*1.6),1,Math.round(r*1.6));c.fillRect(Math.round(a[0]-r-1),Math.round(a[1]-r*1.6),Math.round(2*r+3),1)}
+ if(st.thirst)for(let i=0;i<14;i++){const u=(hash(i,4,4)-.5)*2*L.U*.9,v=hash(i,8,1)*L.V,a=P(u,v);if(Math.abs(u)<PATH+.2)continue;px(a[0],a[1]);px(a[0]+1,a[1]+1);px(a[0]+2,a[1])}
+ for(const i of ORD[k]){const s=SP[i],q=P(s.u,s.v);
+  if(hash(i,3,7)>.55){const t=P(s.u+.45,s.v+.3);px(t[0],t[1]);if(t[2]>12){px(t[0]-1,t[1]-1);px(t[0]+1,t[1]-1)}}
+  if(i<n)palm(q[0],q[1],1.85*q[2],i===grow&&!RM?Math.min(1,(st.t-st.grow)/.35):1,i);
+  else{const w=Math.max(1,Math.round(.3*q[2]));c.fillRect(Math.round(q[0]-w/2),Math.round(q[1]),w,1);if(q[2]>9)px(q[0],q[1]-1)}}}
+function bar(f){c.fillRect(8,114,112,1);c.fillRect(8,121,112,1);c.fillRect(8,114,1,8);c.fillRect(119,114,1,8);c.fillRect(10,116,Math.round(108*f),4)}
+
+const GHOST=[157,170,141],ONC=[30,40,27];
+let cv=null,cx2=null,out=null,lastDisp=-1,growIdx=-9,hadUntil=0,cmd=null,pdown=0,raf=0,lastT=0,lastDraw=0;
+function scene(){
+ c.clearRect(0,0,G,G);c.fillStyle=ON;c.strokeStyle=ON;c.lineCap='round';
+ st.thirst=dThirsty();st.streak=dStreak();
+ const m=D.mode,H=heapToday();
+ if(st.t<hadUntil){HADITH.forEach((t,i)=>atext(t,64,11+i*21,i===0?11:i===5?10:13))}
+ else if(m==='t'){const u=palmUnit(D.palms),n=Math.ceil(D.palms/u),s=String(dlog().t);digits(s,122-s.length*12+3,4,3);
+  if(n!==lastDisp){if(lastDisp>=0&&n>lastDisp){growIdx=n-1;st.grow=st.t}lastDisp=n}
+  garden(n,growIdx)}
+ else if(m==='i'){
+  if(!H){clock(6,5);phIcon(52,10);c.fillRect(0,21,128,1);atext('اختر ورد',64,50,15);atext('الاستغفار لليوم',64,74,15);c.fillRect(0,108,128,1)}
+  else if(H.left<=0)atext('إن ربنا لغفور رحيم',64,64,13);
+  else{st.left=H.left;st.total=H.goal;const k=stageOf(),s=String(st.left);digits(s,122-s.length*12+3,6,3);
+   phIcon(32,11);{const sc=st.dist*.35,kind=D.istig<1000?0:D.istig<5000?1:2;
+    if(kind===2){let prev=100;for(let x=0;x<128;x++){const wx=x+sc,bi=Math.floor(wx/9),gap=(wx%9)>=7,hgt=gap?0:4+(hash(bi,2,3)*12|0),y=100-hgt;if(y!==prev)c.fillRect(x,Math.min(y,prev),1,Math.abs(y-prev)+1);else if(x%2===0)px(x,y);
+      if(!gap&&hgt>6&&(Math.floor(wx)%3===1))for(let wy=y+3;wy<98;wy+=3)if(hash(bi,wy,1)>.5)px(x,wy);if(!gap&&hgt>13&&(Math.floor(wx)%9)===3)c.fillRect(x,y-4,1,4);prev=y}}
+    else for(let x=0;x<128;x+=2){const wx=x+sc,y=kind===0?98+Math.round(2*Math.sin(wx/13)+Math.sin(wx/5)):100;px(x,y)}
+    if(kind===1)for(let k=0;k<6;k++){const x=((k*27-sc)%162+162)%162-12;palm(x,100,9,1,k)}}
+   for(let x=4;x<124;x+=2)c.fillRect(x,107,1,1);for(let x=124-((st.dist%14)+14)%14;x>2;x-=14){c.fillRect(Math.round(x),109,2,1);c.fillRect(Math.round(x+6),111,1,1)}
+   bar(Math.max(0,st.left)/st.total);man(Math.max(0,st.left)/st.total,false);drawParts()
+ }}
+ else{clock(6,5);phIcon(52,10);c.fillRect(0,21,128,1);atext('بدون وضع',64,40,14);const s=String(dlog().u);digits(s,64-s.length*6,58,3);atext('ضغطات غير مصنفة',64,92,11)}
+ if(cmd||(pdown&&performance.now()-pdown>900)){c.clearRect(0,96,128,32);c.fillRect(0,96,128,32);cut(()=>{
+   if(!cmd)atext('ارفع إصبعك ثم اضغط',64,112,11);
+   else{atext('٢ تسبيح · ٣ استغفار · ٤ إلغاء',64,105,10);for(let i=0;i<Math.max(4,cmd.taps);i++){if(i<cmd.taps)disc(46+i*12,119,3);else{c.fillRect(44+i*12,118,5,1)}}}})}
+}
+function blit(){const a=c.getImageData(0,0,G,G).data,O=out.data;for(let i=0;i<G*G;i++){const on=a[i*4+3]>110,col=on?ONC:GHOST;O[i*4]=col[0];O[i*4+1]=col[1];O[i*4+2]=col[2];O[i*4+3]=255}cx2.putImageData(out,0,0)}
+function frame(now){raf=0;if(route!=='dhikr'||document.hidden||!cv||!cv.isConnected)return;
+ const dt=Math.min(.05,lastT?(now-lastT)/1000:0);lastT=now;st.t+=dt;
+ if(cmd&&performance.now()>cmd.until){apply(cmd.taps);cmd=null}
+ if(D.mode==='i'){const H=heapToday();if(H&&H.left>0){st.left=H.left;st.total=H.goal;const k=Math.min(4,stageOf());st.ph+=dt*[2.4,3.4,4.4,5.4,6.6][k];st.dist+=dt*[5,8,11,14,18][k]}}
+ if(D.mode==='t'){const n=Math.ceil(D.palms/palmUnit(D.palms)),L=LV[lvOf(Math.min(n,LV[LV.length-1].cap))],e=Math.min(1,dt*2.5);st.gU=st.gU?st.gU+(L.U-st.gU)*e:L.U;st.gV=st.gV?st.gV+(L.V-st.gV)*e:L.V}
+ for(const q of parts){q.x+=q.vx*dt;q.vy-=25*dt;q.x+=Math.sin((st.t+q.s)*6)*.15;q.y+=q.vy*dt;q.life-=dt/1.1}parts=parts.filter(q=>q.life>0);
+ if(now-lastDraw>=33){lastDraw=now;scene();blit()}
+ raf=requestAnimationFrame(frame)}
+function start(canvas){cv=canvas;cx2=cv.getContext('2d');out=cx2.createImageData(G,G);lastT=0;st.gU=0;st.gV=0;lastDisp=-1;if(!raf)raf=requestAnimationFrame(frame)}
+function apply(n){if(n===2)setMode('t');else if(n===3)setMode('i');else if(n===4)setMode('u');else toast('Mode unchanged')}
+function setMode(m){D.mode=m;dSave();if(m==='t')hadUntil=st.t+3.5;dkPanel()}
+function press(){const L=dlog();
+ if(D.mode==='t'){D.palms++;L.t++}
+ else if(D.mode==='i'){const H=heapToday();if(!H){toast('Choose today’s istighfar heap first');return}if(H.left<=0)return;
+  const before=stageOf();if(st.top){const[x,y,r]=st.top;parts.push({x,y,r,vx:-(4+Math.random()*12),vy:-(22+Math.random()*16),life:1,s:Math.random()*1000})}
+  H.left--;L.i++;D.istig++;st.phase^=1;if(H.left>0){st.left=H.left;if(stageOf()!==before)st.flash=st.t+.9}}
+ else L.u++;
+ dSave();dkSoon()}
+return{start,press,setMode,hadith:()=>{hadUntil=st.t+3.5},down:()=>{pdown=performance.now()},up:()=>{const d=performance.now()-pdown;pdown=0;
+  if(cmd){cmd.taps++;cmd.until=performance.now()+1300;return}
+  if(d>=900){cmd={taps:0,until:performance.now()+1800};return}press()},cancel:()=>{pdown=0}};
+})();
+let dkT=0;function dkSoon(){clearTimeout(dkT);dkT=setTimeout(dkPanel,250)}
+const fmtN=n=>Number(n).toLocaleString('en');
+function renderDhikr(){
+ const v=$('#v-dhikr');
+ v.innerHTML=`<header><div><div class="eyebrow">Tasbih & Istighfar</div><h1>Dhikr</h1><div class="sub" id="dkSub"></div></div></header>
+ <div class="dk-grid">
+  <section>
+   <div class="seg" role="tablist" aria-label="Mode" id="dkSeg"><button role="tab" data-dm="t">Tasbih</button><button role="tab" data-dm="i">Istighfar</button><button role="tab" data-dm="u">No mode</button></div>
+   <div class="dk-dev"><div class="dk-lcd"><canvas id="dkLcd" width="128" height="128" aria-label="Dhikr screen"></canvas></div>
+    <button class="dk-btn" id="dkBtn" aria-label="Count">اضغط</button>
+    <p class="dk-hint">Tap to count. To switch mode, hold for a second, let go, then tap 2 times for tasbih, 3 for istighfar or 4 for no mode.</p></div>
+  </section>
+  <section id="dkSide"></section>
+ </div>`;
+ const b=$('#dkBtn');
+ b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('on');DX.down()});
+ b.addEventListener('pointerup',e=>{b.classList.remove('on');DX.up()});
+ b.addEventListener('pointercancel',()=>{b.classList.remove('on');DX.cancel()});
+ b.addEventListener('contextmenu',e=>e.preventDefault());
+ b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)DX.press()}});
+ $('#dkSeg').addEventListener('click',e=>{const t=e.target.closest('[data-dm]');if(t)DX.setMode(t.dataset.dm)});
+ $('#dkSide').addEventListener('click',e=>{const t=e.target.closest('[data-heap],[data-assign],#dkHeapSet,#dkHeapEdit');if(!t)return;
+  if(t.dataset.heap){setHeap(+t.dataset.heap)}
+  else if(t.id==='dkHeapSet'){const n=Math.round(+$('#dkHeapIn').value);if(n>0&&n<=10000000)setHeap(n);else toast('Enter a number between 1 and 10,000,000')}
+  else if(t.id==='dkHeapEdit'){dkEdit=true;dkPanel()}
+  else if(t.dataset.assign){const L=dlog(),n=L.u;if(!n)return;L.u=0;if(t.dataset.assign==='t'){L.t+=n;D.palms+=n}else{const H=heapToday();if(!H){L.u=n;toast('Choose today’s istighfar heap first');return}const k=Math.min(n,H.left);H.left-=k;L.i+=k;D.istig+=k;L.u=n-k}dSave();dkPanel()}});
+ dkPanel();DX.start($('#dkLcd'));if(D.mode==='t')DX.hadith()}
+let dkEdit=false;
+function setHeap(n){const H=heapToday(),done=H?H.goal-H.left:0;D.heap[dtk()]={goal:n,left:Math.max(0,n-done)};dkEdit=false;dSave();dkPanel()}
+function dkPanel(){if(route!=='dhikr'||!$('#dkSide'))return;
+ for(const b of document.querySelectorAll('#dkSeg [data-dm]'))b.setAttribute('aria-selected',b.dataset.dm===D.mode);
+ const L=dlog(),H=heapToday(),u=palmUnit(D.palms),stk=dStreak(),th=dThirsty();
+ $('#dkSub').innerHTML=`${D.mode==='t'?'Planting palms':D.mode==='i'?'Lightening the load':'No mode selected'} · ${stk?`<b>${stk}</b>-day streak`:'Start a streak today'}`;
+ const heapCard=(!H||dkEdit)?`<div class="card dk-card"><h2>Today’s istighfar</h2><p class="dk-p">Choose how big today’s heap is. Every istighfar press lifts one stone away.</p>
+   <div class="dk-chips">${[1000,10000,100000].map(n=>`<button class="btn" data-heap="${n}">${fmtN(n)}</button>`).join('')}</div>
+   <div class="dk-in"><input id="dkHeapIn" type="number" inputmode="numeric" min="1" placeholder="Custom amount" aria-label="Custom heap"><button class="btn pri" id="dkHeapSet">Set</button></div></div>`
+  :`<div class="card dk-card"><h2>Today’s istighfar</h2><div class="dk-big">${fmtN(H.left)}<span> left of ${fmtN(H.goal)}</span></div>
+   <div class="dk-bar"><i style="width:${(100*(H.goal-H.left)/H.goal).toFixed(1)}%"></i></div><p class="dk-p">${H.left?fmtN(H.goal-H.left)+' done so far.':'The whole heap is gone. إن ربنا لغفور رحيم'}</p><button class="btn sm" id="dkHeapEdit">Change today’s heap</button></div>`;
+ const days=[];for(let i=0;i<7;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);const k=ymd(d),l=D.log[k]||{t:0,i:0,u:0},h=D.heap[k];days.push(`<tr><td>${i===0?'Today':i===1?'Yesterday':esc(d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}))}</td><td class="n">${fmtN(l.t)}</td><td class="n">${fmtN(l.i)}${h?` / ${fmtN(h.goal)}`:''}</td></tr>`)}
+ const UN=[[3,'A stream down the garden path'],[7,'A well at the end of the path'],[14,'Birds over the garden by day'],[30,'A mosque on the horizon']];
+ $('#dkSide').innerHTML=`<div class="card dk-card"><div class="dk-stats">
+   <div><b>${fmtN(L.t)}</b><span>Tasbih today</span></div><div><b>${fmtN(D.palms)}</b><span>Palms planted</span></div>
+   <div><b>${H?fmtN(H.left):'—'}</b><span>Istighfar left</span></div><div><b>${stk}</b><span>Day streak</span></div></div>
+   <p class="dk-p">${th?'The garden is thirsty: no dhikr yesterday. One press today waters it again.':u>1?`The garden has grown so large that each palm now stands for ${fmtN(u)} tasbih.`:'Every tasbih plants one palm. The garden widens as it fills.'}</p></div>
+  ${heapCard}
+  ${L.u?`<div class="card dk-card"><h2>${fmtN(L.u)} presses with no mode</h2><p class="dk-p">Add them to the right place.</p><div class="dk-chips"><button class="btn" data-assign="t">Add to tasbih</button><button class="btn" data-assign="i">Add to istighfar</button></div></div>`:''}
+  <div class="card dk-card"><h2>Last 7 days</h2><table class="dk-t"><thead><tr><th>Day</th><th class="n">Tasbih</th><th class="n">Istighfar</th></tr></thead><tbody>${days.join('')}</tbody></table></div>
+  <div class="card dk-card"><h2>Garden rewards</h2><ul class="dk-u">${UN.map(([n,t])=>`<li class="${stk>=n?'on':''}"><b>${n} days</b><span>${t}</span>${stk>=n?'<i>✓</i>':''}</li>`).join('')}</ul></div>`}
+function homeDhikr(){const top=$('#v-home .home-top');if(!top)return;const L=dlog(),H=heapToday(),stk=dStreak();
+ top.insertAdjacentHTML('afterend',`<button class="card dk-home" data-go="dhikr"><span class="dk-hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21V11"/><path d="M12 11C9 7 5 7 3 9M12 11c3-4 7-4 9-2M12 11c-1-4-4-6-7-6M12 11c1-4 4-6 7-6"/></svg></span><span class="dk-ht"><b>Dhikr today</b><span>${fmtN(L.t)} palms planted · ${H?fmtN(H.left)+' istighfar left':'no istighfar heap set'}${stk?' · '+stk+'-day streak':''}</span></span><span class="dk-chev">›</span></button>`)}
+addEventListener('keydown',e=>{if(route!=='dhikr'||e.key!==' '||e.repeat||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;e.preventDefault();DX.press()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&route==='dhikr'&&$('#dkLcd'))DX.start($('#dkLcd'))});
+
 loadCached();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 applyTheme();
-const h0=location.hash.slice(1);go(['home','schedule','goals','habits','prefs'].includes(h0)?h0:'home',false);
+const h0=location.hash.slice(1);go(['home','schedule','goals','habits','dhikr','prefs'].includes(h0)?h0:'home',false);
 }
 </script>
 </body>

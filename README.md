@@ -8,6 +8,7 @@ A calm day planner built around the five daily prayers.
 - **Habits.** Start a new habit or quit an old one. A tracker counts your streak or your days free.
 - **Home.** A small sky that follows the time of day, the athkar for morning, daytime, evening or before sleep, and blessed times: the last third of the night, the last hour of Friday, and the time between adhan and iqamah. On Sunday and Wednesday it also reminds you of the Monday and Thursday fast.
 - **Appearance.** Light, Dark or Automatic, in Settings.
+- **Dhikr.** A pixel-screen sebha. *Tasbih* plants a palm in a walled garden for every press (from the hadith: whoever says *subḥān Allāh al-ʿaẓīm wa biḥamdih*, a palm is planted for him in Paradise). The garden has no goal; it widens as it fills and follows the real sky. *Istighfar* starts each day with a heap you choose (1,000, 10,000, 100,000 or your own), and every press lifts a stone off the man's back. Streaks unlock a stream, a well, birds and a mosque; miss a whole day and the palms droop until you water them again. To switch mode with one button, hold for a second, let go, then tap 2 times for tasbih, 3 for istighfar or 4 for no mode.
 
 Everything is stored on your own phone. The only thing sent anywhere is your city's coordinates, which go to AlAdhan to get the prayer times.
 
